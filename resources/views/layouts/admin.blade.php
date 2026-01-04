@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>CAPORA Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #e10600;
+            --secondary: #0f0f0f;
+            --card-dark: #1b1b1b;
+            --card-light: #ffffff;
+            --text-light: #ffffff;
+            --text-dark: #111111;
+        }
+
+        body {
+            color: var(--text-light);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ================= HEADER ================= */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+
+        .header.home-header {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .header.inner-header {
+            background: #000;
+        }
+
+
+        .logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .logo img {
+            height: 90px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .nav-left a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-left a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-left a:hover::after {
+            width: 100%;
+        }
+
+        .nav-left a.active::after {
+            width: 100%;
+        }
+
+        :root {
+            --red: #e10600;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border: 1.5px solid #ddd;
+            border-radius: 30px;
+            background: rgba(0, 0, 0, .25);
+            backdrop-filter: blur(6px);
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            caret-color: #fff;
+            font-size: 14px;
+        }
+
+        .search-box input::placeholder {
+            color: #ddd;
+        }
+
+        .search-box i {
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            color: var(--red);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, .25);
+            backdrop-filter: blur(6px);
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .icon-btn i {
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--red);
+            color: #fff;
+            font-size: 10px;
+            padding: 4px 4px;
+            border-radius: 50%;
+        }
+
+        .icon-btn:hover {
+            background: var(--red);
+        }
+
+        .icon-btn:hover i {
+            color: #fff;
+        }
+
+        .search-box:hover {
+            border-color: var(--red);
+        }
+
+        .nav-right .cta-btn {
+            margin-left: 10px;
+            border: 1px solid var(--primary);
+            padding: 10px 26px;
+            border-radius: 30px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-right .cta-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+
+        /* ================= FOOTER ================= */
+        .footer {
+            padding: 20px;
+            background: #111;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* ================= DARK FOOTER ================= */
+        .dark-footer {
+            background: #0f0f0f;
+            padding: 80px 60px 25px;
+            color: #ddd;
+        }
+
+        .dark-footer .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .dark-footer .brand h3 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .dark-footer .brand p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #aaa;
+        }
+
+        .dark-footer h4 {
+            color: #fff;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .dark-footer ul {
+            list-style: none;
+        }
+
+        .dark-footer ul li {
+            margin-bottom: 10px;
+        }
+
+        .dark-footer ul li a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .dark-footer ul li a:hover {
+            color: var(--primary);
+            padding-left: 6px;
+        }
+
+        .dark-footer .social-icons {
+            display: flex;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .dark-footer .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1c1c1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: .3s;
+        }
+
+        .dark-footer .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .dark-footer .newsletter p {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 14px;
+        }
+
+        .dark-footer .newsletter form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dark-footer .newsletter input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 30px;
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: #fff;
+            outline: none;
+        }
+
+        .dark-footer .newsletter input::placeholder {
+            color: #777;
+        }
+
+        .dark-footer .newsletter button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 30px;
+            background: var(--primary);
+            color: #fff;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .dark-footer .newsletter button:hover {
+            opacity: .9;
+        }
+
+        .dark-footer .footer-bottom {
+            border-top: 1px solid #222;
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .dark-footer .footer-bottom p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header
+    {{ request()->is('/') ? 'home-header' : 'inner-header' }}">
+
+        <nav class="nav-left">
+            <a href="{{ route('home') }}"class="{{ request()->routeIs('home') ? 'active' : '' }}">
+                Home
+            </a>
+            <a href="#tshirts">Mens</a>
+            <a href="#tshirts">Womens</a>
+            <a href="#collections">Kids</a>
+            <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">
+                Contact
+            </a>
+        </nav>
+
+        <div class="logo">
+            <img src="{{ asset('images/logo.png') }}" alt="CAPORA">
+
+        </div>
+
+        <div class="nav-right">
+
+            <div class="search-box">
+                <input type="text" placeholder="Search products">
+                <button><i class="fa fa-search"></i></button>
+            </div>
+
+            <div class="icon-btn">
+                <i class="fa fa-heart"></i>
+                <span class="badge">02</span>
+            </div>
+
+            <div class="icon-btn">
+                <i class="fa fa-shopping-cart"></i>
+                <span class="badge">02</span>
+            </div>
+
+            <div class="icon-btn">
+                <i class="fa fa-user"></i>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+        @yield('content')
+    </main>
+
+    <footer class="site-footer dark-footer">
+        <div class="footer-container">
+
+            <div class="footer-col brand">
+                <h3>CAPORA</h3>
+                <p>
+                    Premium men's fashion brand crafted for confidence, comfort & class.
+                </p>
+
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/capora_fashion/" target="_blank"><i
+                            class="fab fa-instagram"></i></a>
+                    {{-- <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a> --}}
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#tshirts">Mens</a></li>
+                    <li><a href="#shirts">Womens</a></li>
+                    <li><a href="#collections">Kids</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="{{ route('contact') }}">Contact</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    {{-- <li><a href="#">Shipping Policy</a></li> --}}
+                    <li><a href="#">Return & Refund</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col newsletter">
+                <h4>Stay Updated</h4>
+                <p>Exclusive drops & offers straight to your inbox.</p>
+
+                {{-- <form>
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </form> --}}
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© {{ date('Y') }} CAPORA Fashion. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @yield('scripts')
+</body>
+
+</html>
