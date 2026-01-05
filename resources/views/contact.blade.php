@@ -297,7 +297,7 @@
                             icon: 'success',
                             title: 'Message Sent!',
                             text: response.message,
-                            confirmButtonColor: '#28a745', 
+                            confirmButtonColor: '#28a745',
                             confirmButtonText: 'Back to Home',
                             showCancelButton: true,
                             cancelButtonText: 'Send Another',

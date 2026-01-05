@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>CAPORA Fashion</title>
+    <title>@yield('title') - CAPORA FASION</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -175,7 +175,7 @@
             background: var(--red);
             color: #fff;
             font-size: 10px;
-            padding: 4px 4px;
+            padding: 4px 6px;
             border-radius: 50%;
         }
 
@@ -375,15 +375,21 @@
                 <button><i class="fa fa-search"></i></button>
             </div>
 
-            <div class="icon-btn">
+            {{-- <div class="icon-btn">
                 <i class="fa fa-heart"></i>
                 <span class="badge">02</span>
+            </div> --}}
+
+            <div class="icon-btn open-cart">
+                <i class="fa fa-shopping-cart"></i>
+
+                @if (count(session('cart', [])) > 0)
+                    <span class="badge" id="cart-count">
+                        {{ count(session('cart', [])) }}
+                    </span>
+                @endif
             </div>
 
-            <div class="icon-btn">
-                <i class="fa fa-shopping-cart"></i>
-                <span class="badge">02</span>
-            </div>
 
             <div class="icon-btn">
                 <i class="fa fa-user"></i>
@@ -429,10 +435,10 @@
                 <h4>Customer Care</h4>
                 <ul>
                     <li><a href="{{ route('contact') }}">Contact</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="{{ route('terms-and-conditions') }}">Terms & Conditions</a></li>
+                    <li><a href="{{ route('pricacy-policy') }}">Privacy Policy</a></li>
                     {{-- <li><a href="#">Shipping Policy</a></li> --}}
-                    <li><a href="#">Return & Refund</a></li>
+                    {{-- <li><a href="#">Return & Refund</a></li> --}}
                 </ul>
             </div>
 
@@ -454,8 +460,27 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function openCart() {
+            $('#mini-cart').addClass('active');
+            $('#cart-overlay').addClass('active');
+            $('.mini-cart-body').load("{{ route('cart.mini') }}");
+        }
+
+        function closeCart() {
+            $('#mini-cart').removeClass('active');
+            $('#cart-overlay').removeClass('active');
+        }
+
+        $(document).on('click', '.open-cart', function() {
+            openCart();
+        });
+
+        $(document).on('click', '#close-cart, #cart-overlay', function() {
+            closeCart();
+        });
+    </script>
 
     @yield('scripts')
-</body>
 
-</html>
+</body>
