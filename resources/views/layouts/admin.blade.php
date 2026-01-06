@@ -343,6 +343,21 @@
         .social-icons a {
             text-decoration: none;
         }
+
+        #mini-cart {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mini-cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 120px;
+        }
+
+        body.cart-open {
+            overflow: hidden;
+        }
     </style>
 </head>
 
@@ -459,17 +474,41 @@
         </div>
     </footer>
 
+    <div id="cart-overlay"></div>
+
+    <div id="mini-cart" style="display:none">
+
+        <div class="mini-cart-header">
+            <div class="cart-header-left">
+                <h4 class="brand-name">CAPORA Fashion</h4>
+                <span class="cart-subtitle">My Cart</span>
+            </div>
+            <button id="close-cart">&times;</button>
+        </div>
+        <div class="mini-cart-body">
+
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function openCart() {
-            $('#mini-cart').addClass('active');
+            $('#mini-cart')
+                .css('display', 'flex')
+                .addClass('active');
             $('#cart-overlay').addClass('active');
+            $('body').addClass('cart-open');
+
             $('.mini-cart-body').load("{{ route('cart.mini') }}");
         }
 
         function closeCart() {
-            $('#mini-cart').removeClass('active');
+            $('#mini-cart')
+                .removeClass('active')
+                .css('display', 'none');
             $('#cart-overlay').removeClass('active');
+
+            $('body').removeClass('cart-open');
         }
 
         $(document).on('click', '.open-cart', function() {
@@ -478,6 +517,140 @@
 
         $(document).on('click', '#close-cart, #cart-overlay', function() {
             closeCart();
+        });
+
+        $(document).on('change', '.cart-size, .cart-qty', function() {
+            let productId = $(this).data('id');
+            let size = $('.cart-size[data-id="' + productId + '"]').val();
+            let qty = $('.cart-qty[data-id="' + productId + '"]').val();
+
+            $.post("{{ route('cart.update') }}", {
+                _token: $('meta[name="csrf-token"]').attr('content'),
+                product_id: productId,
+                size: size,
+                qty: qty
+            }, function() {
+                $('.mini-cart-body').load("{{ route('cart.mini') }}");
+            });
+        });
+
+        $(document).on('click', '.add-to-cart', function() {
+
+            let productId = $(this).data('id');
+            let button = $(this);
+
+            $.ajax({
+                url: "{{ route('cart.add') }}",
+                type: "POST",
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                    product_id: productId
+                },
+                success: function(res) {
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Added to Cart',
+                        text: res.message,
+                        timer: 1000,
+                        showConfirmButton: false
+                    });
+
+                    if (res.count > 0) {
+                        if ($('#cart-count').length) {
+                            $('#cart-count').text(res.count);
+                        } else {
+                            $('.open-cart').append(
+                                '<span class="badge" id="cart-count">' + res.count + '</span>'
+                            );
+                        }
+                    }
+
+                    if (button.length) {
+                        button
+                            .removeClass('add-to-cart')
+                            .prop('disabled', true)
+                            .html('<i class="fa fa-check"></i> Added')
+                            .css({
+                                background: '#111',
+                                color: '#fff',
+                                borderColor: '#111'
+                            });
+                    }
+
+                    $('.mini-cart-body').load("{{ route('cart.mini') }}");
+                    openCart();
+                }
+            });
+        });
+
+        $(document).on('click', '.cart-remove', function() {
+
+            let productId = $(this).data('id');
+
+            $.ajax({
+                url: "{{ route('cart.remove') }}",
+                type: "POST",
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                    product_id: productId
+                },
+                success: function(res) {
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Removed from Cart',
+                        text: 'Item removed successfully',
+                        timer: 1000,
+                        showConfirmButton: false
+                    });
+
+                    $('.mini-cart-body').load("{{ route('cart.mini') }}");
+
+                    if (res.count > 0) {
+                        $('#cart-count').text(res.count);
+                    } else {
+                        $('#cart-count').remove();
+                    }
+
+                    let btn = $('.btn-cart[data-id="' + productId + '"]');
+                    if (btn.length) {
+                        btn.prop('disabled', false)
+                            .addClass('add-to-cart')
+                            .html('<i class="fa fa-shopping-cart"></i> Add to Cart')
+                            .css({
+                                background: '#fff',
+                                color: '#111',
+                                borderColor: '#ddd',
+                                cursor: 'pointer'
+                            });
+                    }
+                }
+            });
+        });
+
+        $(document).on('click', '#checkout-btn', function() {
+
+            let valid = true;
+
+            $('.cart-item-card').each(function() {
+                let size = $(this).find('.cart-size').val();
+                let qty = $(this).find('.cart-qty').val();
+                if (!size || !qty) {
+                    valid = false;
+                }
+            });
+
+            if (!valid) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Incomplete Cart',
+                    text: 'Please select Size and Quantity for all products before checkout'
+                });
+                return;
+            }
+
+            window.location.href = "{{ route('checkout') }}";
         });
     </script>
 

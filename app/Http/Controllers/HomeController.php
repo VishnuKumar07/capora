@@ -17,7 +17,8 @@ class HomeController extends Controller
         ->limit(4)
         ->get();
 
-    //    session()->forget('cart');
+        // dd(session()->all());
+        // session()->forget('cart');
 
         return view('home', compact('mainProducts'));
     }
