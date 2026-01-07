@@ -214,7 +214,6 @@
     </style>
 
     <div class="mt-5 checkout-wrap">
-
         <div class="container checkout-container">
             <div class="row g-4 align-items-stretch">
 
@@ -270,19 +269,21 @@
                             </div>
                         </div>
 
-
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">Full Name <span class="text-danger">*</span></label>
-                                    <input type="text" name="first_name" placeholder="Enter your full name">
+                                    <input type="text" name="full_name" id="full_name"
+                                        placeholder="Enter your full name">
+                                    <span class="text-danger" id="full_name_error"></span>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
-                                    <input type="tel" name="mobile" placeholder="Enter mobile number">
+                                    <input type="tel" name="mobile" id="mobile" placeholder="Enter mobile number">
+                                    <span class="text-danger" id="mobile_error"></span>
                                 </div>
                             </div>
                         </div>
@@ -291,15 +292,18 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">Pincode <span class="text-danger">*</span></label>
-                                    <input type="number" name="pincode" placeholder="Enter your pincode" required>
+                                    <input type="number" name="pincode" placeholder="Enter your pincode">
+                                    <span class="text-danger" id="pincode_error"></span>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="form-label">Flat, House No., Building, Apartment <span class="text-danger">*</span></label>
-                                    <input type="text" name="address_line1"
-                                        placeholder="House no., building name, apartment" required>
+                                    <label class="form-label">Flat, House No., Building, Apartment <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" name="address_line1" id="address_line1"
+                                        placeholder="House no., building name, apartment">
+                                    <span class="text-danger" id="address_line1_error"></span>
                                 </div>
                             </div>
                         </div>
@@ -307,16 +311,19 @@
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="form-label">Area, Street, Sector, Village <span class="text-danger">*</span></label>
-                                    <input type="text" name="address_line2" placeholder="Area, street, sector or village"
-                                        required>
+                                    <label class="form-label">Area, Street, Sector, Village <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" name="address_line2" id="address_line2"
+                                        placeholder="Area, street, sector or village">
+                                    <span class="text-danger" id="address_line2_error"></span>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="form-label">Landmark <span class="text-danger">*</span></label>
-                                    <input type="text" name="landmark" placeholder="Nearby landmark (optional)">
+                                    <label class="form-label">Landmark </label>
+                                    <input type="text" name="landmark" id="landmark"
+                                        placeholder="Nearby landmark (optional)">
                                 </div>
                             </div>
                         </div>
@@ -324,28 +331,63 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">Town / City <span class="text-danger">*</span></label>
-                                    <input type="text" name="city" placeholder="Enter your town or city">
+                                    <input type="text" name="town_city" id="town_city"
+                                        placeholder="Enter your town or city">
+                                    <span class="text-danger" id="town_city_error"></span>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">State <span class="text-danger">*</span></label>
-                                    <input type="text" name="state" value="Tamil Nadu" readonly>
+                                    <input type="text" name="state" id="state" value="Tamil Nadu" readonly>
+                                    <span class="text-danger" id="state_error"></span>
                                 </div>
-
                             </div>
                         </div>
 
-                        <button class="pay-btn">
+                        <button class="pay-btn" id="pay_now">
                             Pay Now
                         </button>
-
                     </div>
                 </div>
-
             </div>
         </div>
-
     </div>
+@endsection
+@section('scripts')
+    <script>
+        $("#document").ready(function() {
+            $("#pay_now").click(function() {
+
+                let full_name = $("#full_name").val();
+                let mobile = $("#mobile").val();
+                let pincode = $("#pincode").val()
+                let address_line1 = $("#address_line1").val();
+                let address_line2 = $("#address_line2").val()
+                let landmark = $("#landmark").val()
+                let town_city = $("#town_city").val()
+                let state = $("#state").val()
+
+                if (full_name == '') {
+                    $("#full_name_error").text("Please enter your name")
+                    $("#full_name").focus()
+                    return false
+                } else {
+                    $("#full_name_error").text("")
+                }
+
+                if (mobile == '') {
+                    $("#mobile_error").text("Please enter your mobile number")
+                    return false
+                } else if (mobile.length == 10) {
+                    $("#mobile_error").text("Please enter vali mobile number")
+                    return false
+                } else {
+                    $("#mobile_error").text("")
+                }
+
+            })
+        })
+    </script>
 @endsection

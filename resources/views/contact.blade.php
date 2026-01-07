@@ -11,46 +11,38 @@
             --light-bg: #f8f9fb;
             --white: #ffffff;
         }
-
         .contact-section {
             background: var(--light-bg);
             padding: 100px 60px;
         }
-
         .contact-container {
             max-width: 1200px;
             margin: auto;
         }
-
         .contact-header {
             text-align: center;
             margin-bottom: 70px;
         }
-
         .contact-header h2 {
             font-size: 46px;
             font-weight: 700;
             color: var(--dark);
         }
-
         .contact-header span {
             color: var(--primary);
         }
-
         .contact-header p {
             color: var(--gray);
             max-width: 600px;
             margin: 12px auto 0;
             font-size: 17px;
         }
-
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
             gap: 70px;
             align-items: center;
         }
-
         .contact-info,
         .contact-form {
             background: var(--white);
@@ -65,20 +57,17 @@
             margin-bottom: 20px;
             color: var(--dark);
         }
-
         .contact-info p {
             color: var(--gray);
             line-height: 1.7;
             margin-bottom: 30px;
         }
-
         .info-item {
             display: flex;
             align-items: center;
             gap: 15px;
             margin-bottom: 18px;
         }
-
         .info-item i {
             width: 45px;
             height: 45px;
@@ -91,7 +80,6 @@
             font-size: 18px;
             flex-shrink: 0;
         }
-
         .info-link,
         .info-item span {
             color: var(--dark);
@@ -99,16 +87,13 @@
             text-decoration: none;
             cursor: pointer;
         }
-
         .info-link:hover {
             color: var(--primary);
             text-decoration: underline;
         }
-
         .form-group {
             margin-bottom: 18px;
         }
-
         .form-control {
             height: 52px;
             border-radius: 10px;
@@ -122,12 +107,10 @@
             padding-top: 12px;
             resize: none;
         }
-
         .form-control:focus {
             border-color: var(--primary);
             box-shadow: none;
         }
-
         .submit-btn {
             background: var(--primary);
             color: #fff;
@@ -150,6 +133,115 @@
 
             .contact-section {
                 padding: 80px 25px;
+            }
+        }
+
+        /* ================= CONTACT PAGE MOBILE FIX ================= */
+        @media (max-width: 768px) {
+            .contact-info {
+                text-align: left;
+            }
+
+            .contact-info h3,
+            .contact-info p {
+                text-align: center;
+            }
+
+            .contact-info .info-item {
+                justify-content: flex-start;
+                text-align: left;
+            }
+
+            .contact-info .info-item i {
+                margin-top: 2px;
+            }
+
+            .contact-info .info-link,
+            .contact-info .info-item span {
+                text-align: left;
+                display: inline-block;
+            }
+
+            .contact-section {
+                padding: 70px 20px;
+            }
+
+            .contact-header {
+                margin-bottom: 40px;
+                padding: 0 10px;
+            }
+
+            .contact-header h2 {
+                font-size: 32px;
+                line-height: 1.2;
+            }
+
+            .contact-header p {
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .contact-grid {
+                gap: 30px;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 28px 22px;
+                text-align: center;
+            }
+
+            .contact-info h3,
+            .contact-form h3 {
+                font-size: 22px;
+                margin-bottom: 16px;
+            }
+
+            .contact-info p {
+                font-size: 14px;
+                margin-bottom: 22px;
+            }
+
+            .info-item {
+                justify-content: center;
+                text-align: left;
+            }
+
+            .info-item i {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .info-link,
+            .info-item span {
+                font-size: 14px;
+            }
+
+            .form-group {
+                margin-bottom: 14px;
+            }
+
+            .form-control {
+                height: 48px;
+                font-size: 14px;
+            }
+
+            textarea.form-control {
+                height: 110px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 14px 0;
+                font-size: 14px;
+                border-radius: 25px;
+            }
+
+            .text-danger {
+                font-size: 12px;
+                display: block;
+                margin-top: 4px;
             }
         }
     </style>

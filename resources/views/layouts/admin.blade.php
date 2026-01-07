@@ -215,7 +215,6 @@
             text-align: center;
         }
 
-        /* ================= DARK FOOTER ================= */
         .dark-footer {
             background: #0f0f0f;
             padding: 80px 60px 25px;
@@ -358,61 +357,353 @@
         body.cart-open {
             overflow: hidden;
         }
+
+
+        /* ================= DESKTOP HEADER ================= */
+        .header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100px;
+            padding: 0 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .header.home-header {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .header.inner-header {
+            background: #000;
+        }
+
+        .logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .logo img {
+            height: 90px;
+        }
+
+        .nav-left {
+            display: flex;
+            gap: 45px;
+        }
+
+        .nav-left a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-left a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e10600;
+            transition: 0.3s;
+        }
+
+        .nav-left a:hover::after,
+        .nav-left a.active::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        /* ================= ICON BUTTON ================= */
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, .25);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .icon-btn i {
+            color: #fff;
+        }
+
+        .badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #e10600;
+            color: #fff;
+            font-size: 10px;
+            padding: 4px 6px;
+            border-radius: 50%;
+        }
+
+        /* ================= MOBILE HEADER ================= */
+
+        @media (max-width: 991px) {
+            body {
+                padding-top: 70px;
+            }
+        }
+
+        .mobile-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: #000;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+        }
+
+
+        .mobile-logo img {
+            height: 55px;
+        }
+
+        .mobile-logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(calc(-50% - 30px));
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+        }
+
+        /* ================= MOBILE MENU ================= */
+        #mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 280px;
+            height: 100%;
+            background: #111;
+            padding: 20px;
+            z-index: 1200;
+            transition: 0.4s ease;
+        }
+
+        #mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-icons {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+
+        }
+
+        .hamburger {
+            margin-left: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .mobile-menu-header h4 {
+            color: #fff;
+        }
+
+        .mobile-menu-header button {
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: #fff;
+        }
+
+        .mobile-menu-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-menu-links li {
+            margin-bottom: 18px;
+        }
+
+        .mobile-menu-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .mobile-menu-links a:hover {
+            color: #e10600;
+            padding-left: 6px;
+        }
+
+        /* ================= OVERLAY ================= */
+        #mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1100;
+            display: none;
+        }
+
+        #mobile-menu-overlay.active {
+            display: block;
+        }
+
+        /* ================= FOOTER MOBILE CENTER FIX ================= */
+        @media (max-width: 768px) {
+
+            .dark-footer {
+                padding: 50px 20px 20px;
+                text-align: center;
+            }
+
+            .dark-footer .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .dark-footer .footer-col {
+                text-align: center;
+            }
+
+            .dark-footer .brand h3 {
+                font-size: 26px;
+            }
+
+            .dark-footer .brand p {
+                max-width: 320px;
+                margin: 0 auto;
+                font-size: 14px;
+            }
+
+            .dark-footer ul {
+                padding: 0;
+            }
+
+            .dark-footer ul li {
+                margin-bottom: 8px;
+            }
+
+            .dark-footer ul li a {
+                display: inline-block;
+            }
+
+            .dark-footer .social-icons {
+                justify-content: center;
+            }
+
+            .dark-footer .newsletter p {
+                max-width: 300px;
+                margin: 0 auto 14px;
+            }
+
+            .dark-footer .newsletter form {
+                justify-content: center;
+            }
+
+            .dark-footer .footer-bottom {
+                padding-top: 18px;
+            }
+
+            .dark-footer .footer-bottom p {
+                text-align: center;
+                font-size: 12px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <header class="header
-    {{ request()->is('/') ? 'home-header' : 'inner-header' }}">
+    <div class="mobile-header d-lg-none">
+        <button class="hamburger" id="open-mobile-menu">
+            <i class="fa fa-bars"></i>
+        </button>
 
+        <div class="mobile-logo">
+            <img src="{{ asset('images/logo.png') }}" alt="CAPORA">
+        </div>
+
+        <div class="mobile-icons">
+            <div class="icon-btn open-cart">
+                <i class="fa fa-shopping-cart"></i>
+                @if (count(session('cart', [])) > 0)
+                    <span class="badge">{{ count(session('cart', [])) }}</span>
+                @endif
+            </div>
+
+            <div class="icon-btn">
+                <i class="fa fa-user"></i>
+            </div>
+        </div>
+    </div>
+
+    <header class="header d-none d-lg-flex {{ request()->is('/') ? 'home-header' : 'inner-header' }}">
         <nav class="nav-left">
-            <a href="{{ route('home') }}"class="{{ request()->routeIs('home') ? 'active' : '' }}">
-                Home
-            </a>
+            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
             <a href="#tshirts">Mens</a>
-            <a href="#tshirts">Womens</a>
+            <a href="#shirts">Womens</a>
             <a href="#collections">Kids</a>
-            <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">
-                Contact
-            </a>
+            <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a>
         </nav>
 
         <div class="logo">
             <img src="{{ asset('images/logo.png') }}" alt="CAPORA">
-
         </div>
 
         <div class="nav-right">
-
             <div class="search-box">
                 <input type="text" placeholder="Search products">
                 <button><i class="fa fa-search"></i></button>
             </div>
 
-            {{-- <div class="icon-btn">
-                <i class="fa fa-heart"></i>
-                <span class="badge">02</span>
-            </div> --}}
-
             <div class="icon-btn open-cart">
                 <i class="fa fa-shopping-cart"></i>
-
-                @if (count(session('cart', [])) > 0)
-                    <span class="badge" id="cart-count">
-                        {{ count(session('cart', [])) }}
-                    </span>
-                @endif
             </div>
-
 
             <div class="icon-btn">
                 <i class="fa fa-user"></i>
             </div>
+        </div>
+    </header>
 
+    <div id="mobile-menu">
+        <div class="mobile-menu-header">
+            <h4>Menu</h4>
+            <button id="close-mobile-menu">&times;</button>
         </div>
 
-    </header>
+        <ul class="mobile-menu-links">
+            <li><a href="{{ route('home') }}">Home</a></li>
+            <li><a href="#tshirts">Mens</a></li>
+            <li><a href="#shirts">Womens</a></li>
+            <li><a href="#collections">Kids</a></li>
+            <li><a href="{{ route('contact') }}">Contact</a></li>
+        </ul>
+    </div>
+
+    <div id="mobile-menu-overlay"></div>
+
 
     <main>
         @yield('content')
@@ -510,7 +801,17 @@
 
             $('body').removeClass('cart-open');
         }
+        $('#open-mobile-menu').on('click', function() {
+            $('#mobile-menu').addClass('active');
+            $('#mobile-menu-overlay').addClass('active');
+            $('body').css('overflow', 'hidden');
+        });
 
+        $('#close-mobile-menu, #mobile-menu-overlay').on('click', function() {
+            $('#mobile-menu').removeClass('active');
+            $('#mobile-menu-overlay').removeClass('active');
+            $('body').css('overflow', '');
+        });
         $(document).on('click', '.open-cart', function() {
             openCart();
         });
